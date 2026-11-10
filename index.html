@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>Một năm của chị — Winter Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="ambient-bokeh" aria-hidden="true"></div>
+  <audio id="backgroundMusic" src="Asset/Music/christmas-fireplace.mp3" preload="none" loop></audio>
+  <main class="film" id="film">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Winter Memories">W<span>·</span>M</a>
+      <div class="topbar-note">A LITTLE FILM FOR YOU</div>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Bật hoặc tắt nhạc nền" title="Bật hoặc tắt nhạc nền"><span class="sound-icon">♫</span><span class="sound-label">Âm thanh</span></button>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div class="scene-art" id="sceneArt">
+        <div class="art-glow"></div>
+        <div class="art-frame"><img id="sceneImage" alt="" /><div class="memory-wall" id="memoryWall" aria-label="Tường ảnh kỷ niệm"></div><div class="image-wash"></div></div>
+        <div class="memory-stamp" id="memoryStamp"></div>
+      </div>
+      <div class="scene-copy" id="sceneCopy">
+        <p class="eyebrow" id="sceneEyebrow"></p>
+        <h1 id="sceneTitle"></h1>
+        <div class="dialogue" id="dialogue"></div>
+        <div class="scene-controls">
+          <button class="text-button" id="backButton" type="button">← <span>Trước</span></button>
+          <button class="next-button" id="nextButton" type="button"><span id="nextLabel">Bắt đầu bộ phim</span><span class="arrow">↗</span></button>
+          <button class="text-button skip-button" id="skipButton" type="button"><span>Bỏ qua</span> →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="film-footer">
+      <div class="progress-wrap"><span class="progress-label" id="progressLabel">01 / 07</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="chapter-label" id="chapterLabel">MỞ ĐẦU</span></div>
+      <span class="footer-note">TAKE YOUR TIME</span>
+    </footer>
+  </main>
+
+  <div class="end-card" id="endCard" aria-hidden="true">
+    <div class="end-sparkle">✳</div>
+    <p class="eyebrow">THE END · AND A NEW BEGINNING</p>
+    <h2>Merry Christmas<br><em>& Happy New Year</em></h2>
+    <p class="end-note">Chúc chị một năm mới thật dịu dàng.<br>Mong năm mới sẽ có thêm nhiều khoảnh khắc đẹp để mình cùng nhớ.</p>
+    <button class="replay-button" id="replayButton" type="button">Xem lại từ đầu ↗</button>
+  </div>
+  <div class="photo-lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Ảnh kỷ niệm phóng lớn">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Đóng ảnh">×</button>
+    <img id="lightboxImage" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</body>
+</html>
