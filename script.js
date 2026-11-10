@@ -225,4 +225,22 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft' && current > 0) showScene(current - 1);
 });
 
+const artFrame = document.querySelector('.art-frame');
+const memoryStamp = $('memoryStamp');
+// Keep the stamp hugging the bottom-right corner of the photo frame, whatever its size.
+function positionStamp() {
+  const a = art.getBoundingClientRect();
+  const f = artFrame.getBoundingClientRect();
+  if (!f.width || !f.height) return;
+  memoryStamp.style.right = `${Math.max(0, a.right - f.right + 10)}px`;
+  memoryStamp.style.bottom = `${Math.max(0, a.bottom - f.bottom - 14)}px`;
+}
+new ResizeObserver(positionStamp).observe(artFrame);
+new ResizeObserver(positionStamp).observe(art);
+window.addEventListener('resize', positionStamp);
+photo.addEventListener('load', positionStamp);
+[300, 700, 1100].forEach((ms) => document.addEventListener('click', () => setTimeout(positionStamp, ms)));
+document.addEventListener('keydown', () => setTimeout(positionStamp, 700));
+
 showScene(-1);
+setTimeout(positionStamp, 300);

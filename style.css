@@ -126,3 +126,32 @@ body{background:radial-gradient(ellipse at 52% 48%,rgba(172,112,63,.13),transpar
 .scene-art:not(.wall-scene) .art-frame img{animation:none;transform:none}
 .wall-photo{overflow:hidden}
 @media(max-width:760px){.art-frame{padding:8px}}
+
+/* Denser, more visible snowfall: three layers with different flake sizes and speeds. */
+.snow{opacity:.85;background-size:300px 300px;animation:snow-a 14s linear infinite;
+  background-image:
+    radial-gradient(2.4px 2.4px at 20px 30px,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 70px 120px,#fff,transparent),
+    radial-gradient(2.8px 2.8px at 140px 60px,#fff,transparent),
+    radial-gradient(1.8px 1.8px at 210px 200px,#fff,transparent),
+    radial-gradient(2.4px 2.4px at 260px 90px,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 110px 250px,#fff,transparent),
+    radial-gradient(2.2px 2.2px at 180px 150px,#fff,transparent),
+    radial-gradient(1.8px 1.8px at 40px 190px,#fff,transparent)}
+.snow::before,.snow::after{content:'';position:absolute;inset:0;background-repeat:repeat}
+.snow::before{background-size:220px 220px;animation:snow-b 9s linear infinite;opacity:.9;
+  background-image:
+    radial-gradient(2px 2px at 30px 50px,#fff4e0,transparent),
+    radial-gradient(1.4px 1.4px at 100px 160px,#fff4e0,transparent),
+    radial-gradient(2.2px 2.2px at 170px 90px,#fff4e0,transparent),
+    radial-gradient(1.6px 1.6px at 60px 200px,#fff4e0,transparent),
+    radial-gradient(1.8px 1.8px at 195px 15px,#fff4e0,transparent)}
+.snow::after{background-size:420px 420px;animation:snow-c 22s linear infinite;filter:blur(.6px);
+  background-image:
+    radial-gradient(5px 5px at 60px 80px,rgba(255,255,255,.95),rgba(255,255,255,.35) 55%,transparent),
+    radial-gradient(4px 4px at 250px 200px,rgba(255,255,255,.9),rgba(255,255,255,.3) 55%,transparent),
+    radial-gradient(6px 6px at 340px 40px,rgba(255,255,255,.9),rgba(255,255,255,.3) 55%,transparent),
+    radial-gradient(4.5px 4.5px at 150px 330px,rgba(255,255,255,.9),rgba(255,255,255,.3) 55%,transparent)}
+@keyframes snow-a{to{background-position:0 300px}}
+@keyframes snow-b{to{background-position:-40px 220px}}
+@keyframes snow-c{to{background-position:30px 420px}}
