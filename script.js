@@ -77,10 +77,10 @@ function closePhotoLightbox() {
 }
 
 function openPhotoLightbox(photoCard) {
-  const image = photoCard.querySelector('img');
-  if (!image) return;
+  const image = photoCard.tagName === 'IMG' ? photoCard : photoCard.querySelector('img');
+  if (!image || !image.getAttribute('src')) return;
   lightboxOpener = photoCard;
-  $('lightboxImage').src = image.src;
+  $('lightboxImage').src = image.currentSrc || image.src;
   $('lightboxImage').alt = image.alt;
   $('lightboxCaption').textContent = image.alt;
   photoLightbox.classList.add('visible');
@@ -209,6 +209,20 @@ memoryWall.addEventListener('keydown', (event) => {
   if (card && (event.key === 'Enter' || event.key === ' ')) {
     event.preventDefault();
     openPhotoLightbox(card);
+  }
+});
+// Single (non-wall) photo: click or press Enter/Space to zoom.
+photo.setAttribute('role', 'button');
+photo.setAttribute('tabindex', '0');
+photo.setAttribute('aria-label', 'Phóng to ảnh');
+photo.addEventListener('click', () => {
+  if (art.classList.contains('wall-scene') || art.classList.contains('no-image')) return;
+  openPhotoLightbox(photo);
+});
+photo.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    if (!art.classList.contains('wall-scene') && !art.classList.contains('no-image')) openPhotoLightbox(photo);
   }
 });
 $('lightboxClose').addEventListener('click', closePhotoLightbox);

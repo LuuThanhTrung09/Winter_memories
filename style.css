@@ -155,3 +155,7 @@ body{background:radial-gradient(ellipse at 52% 48%,rgba(172,112,63,.13),transpar
 @keyframes snow-a{to{background-position:0 300px}}
 @keyframes snow-b{to{background-position:-40px 220px}}
 @keyframes snow-c{to{background-position:30px 420px}}
+/* Every photo can be zoomed: single photos behave like wall photos. */
+.scene-art:not(.wall-scene):not(.no-image) .art-frame img{cursor:zoom-in}
+.art-frame img:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.memory-stamp{pointer-events:none}
